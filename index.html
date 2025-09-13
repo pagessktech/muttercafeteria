@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mütter Cafetería - Café y Amor en Villa La Angostura</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Descubre Mütter Cafetería, un rincón gourmet en Villa La Angostura. Disfruta de desayunos caseros, brunches patagónicos y postres decadentes en un ambiente cálido con vistas al Cerro Bayo.">
+    <meta name="keywords" content="Mütter Cafetería, Villa La Angostura, café Patagonia, cafetería, brunch, postres, Cerro Bayo, Patagonia Argentina">
+    <meta name="author" content="Mütter Cafetería">
+    <meta name="robots" content="index, follow">
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /*--------------------------------------------------------------
+        # Variables y Estilos Base
+        --------------------------------------------------------------*/
+        :root {
+            --color-gold: #f4c430;
+            --color-black: #1a1a1a;
+            --color-gray: #2a2a2a;
+            --color-white: #ffffff;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Montserrat', sans-serif;
+            --transition-smooth: all 0.3s ease-in-out;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--color-black);
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-black);
+            color: var(--color-white);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+        
+        /*--------------------------------------------------------------
+        # Loader de Bienvenida
+        --------------------------------------------------------------*/
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: var(--color-black);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-logo {
+            max-width: 180px;
+            opacity: 0;
+            animation: fadeInLogo 2s ease 0.5s forwards;
+        }
+
+        @keyframes fadeInLogo {
+            to {
+                opacity: 1;
+            }
+        }
+        
+        /* Partículas del loader */
+        .particle {
+            position: absolute;
+            background-color: var(--color-gold);
+            border-radius: 50%;
+            opacity: 0;
+            animation: float 5s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+                opacity: 0.8;
+            }
+            50% {
+                transform: translateY(-50px) scale(1.2);
+                opacity: 0.2;
+            }
+        }
+
+        /*--------------------------------------------------------------
+        # Estilos Generales y Utilidades
+        --------------------------------------------------------------*/
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+            overflow: hidden;
+        }
+        
+        .section-title {
+            font-family: var(--font-heading);
+            color: var(--color-gold);
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 2px;
+            background: var(--color-gold);
+            display: block;
+            margin: 15px auto 0;
+            opacity: 0.7;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--color-gold);
+            color: var(--color-black);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: var(--transition-smooth);
+            border: 2px solid var(--color-gold);
+            cursor: pointer;
+        }
+
+        .btn:disabled {
+            background-color: var(--color-gray);
+            border-color: var(--color-gray);
+            color: rgba(255,255,255,0.5);
+            cursor: not-allowed;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(244, 196, 48, 0.7);
+            background-color: transparent;
+            color: var(--color-gold);
+        }
+        
+        /* Animación de aparición */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /*--------------------------------------------------------------
+        # Botones Sociales Flotantes
+        --------------------------------------------------------------*/
+        .social-sidebar {
+            position: fixed;
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .social-sidebar a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 50px;
+            height: 50px;
+            background-color: var(--color-gold);
+            color: var(--color-black);
+            text-decoration: none;
+            font-size: 1.8rem;
+            transition: var(--transition-smooth);
+            border-radius: 10px 0 0 10px;
+            margin-right: -10px;
+            padding-right: 10px;
+        }
+
+        .social-sidebar a:hover {
+            transform: translateX(-10px);
+            border-radius: 10px;
+        }
+
+
+        /*--------------------------------------------------------------
+        # Header y Navegación
+        --------------------------------------------------------------*/
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 0;
+            z-index: 1000;
+            transition: background-color 0.4s ease, padding 0.4s ease;
+        }
+
+        header.scrolled {
+            background-color: rgba(26, 26, 26, 0.9);
+            padding: 15px 0;
+            backdrop-filter: blur(10px);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 50px;
+            transition: var(--transition-smooth);
+        }
+
+        header.scrolled .logo img {
+            height: 40px;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        nav li {
+            margin: 0 15px;
+        }
+
+        nav a {
+            color: var(--color-white);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-gold);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after, nav a.active::after {
+            width: 100%;
+        }
+        
+        .mobile-nav-toggle {
+            display: none;
+            font-size: 2rem;
+            color: var(--color-white);
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        /*--------------------------------------------------------------
+        # Hero Section
+        --------------------------------------------------------------*/
+        #hero {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(rgba(26, 26, 26, 0.7), rgba(26, 26, 26, 0.7)), url('https://res.cloudinary.com/dgyjeotoa/image/upload/v1757796357/galeria_2_psqktd.png') no-repeat center center/cover;
+            background-attachment: fixed; /* Parallax effect */
+        }
+        
+        #hero::before {
+             content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle, transparent 50%, var(--color-black) 100%);
+        }
+
+
+        .hero-content {
+            z-index: 2;
+            position: relative;
+            max-width: 800px;
+        }
+
+        #hero h1 {
+            font-family: var(--font-heading);
+            font-size: 4.5rem;
+            margin: 0 0 20px;
+            line-height: 1.2;
+            color: var(--color-white);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        #hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.9);
+            animation: fadeInUp 1s ease-out 0.3s backwards;
+        }
+
+        #hero .btn {
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /*--------------------------------------------------------------
+        # Sobre Nosotros
+        --------------------------------------------------------------*/
+        #about {
+            background-color: var(--color-gray);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+        }
+        
+        .about-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .stat-item h3 {
+            font-family: var(--font-heading);
+            color: var(--color-gold);
+            font-size: 2.5rem;
+            margin: 0;
+        }
+        
+        .stat-item p {
+            margin: 5px 0 0;
+            font-weight: 500;
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: -10px 10px 0px var(--color-gold);
+        }
+
+        /*--------------------------------------------------------------
+        # Menú (Acordeón)
+        --------------------------------------------------------------*/
+        .accordion {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .accordion-item {
+            background-color: var(--color-gray);
+            margin-bottom: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            background-color: var(--color-gray);
+            color: var(--color-white);
+            width: 100%;
+            border: none;
+            text-align: left;
+            padding: 20px 30px;
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .accordion-header:hover, .accordion-header.active {
+            background-color: var(--color-gold);
+            color: var(--color-black);
+        }
+
+        .accordion-header .icon {
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-header .icon::before {
+            content: '\2b'; /* Plus icon */
+        }
+
+        .accordion-header.active .icon {
+           transform: rotate(45deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+            background-color: var(--color-black);
+            padding: 0 30px;
+        }
+        
+        .menu-category-content {
+            padding: 30px 0;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+        
+        @media (min-width: 768px) {
+            .menu-category-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .menu-list-item .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+        
+        .menu-list-item .item-header h4 {
+            margin: 0;
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        
+        .menu-list-item .item-header .price {
+            color: var(--color-gold);
+            font-weight: 600;
+            white-space: nowrap;
+            padding-left: 15px;
+        }
+
+        .menu-list-item .item-description {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.7);
+            margin-top: 5px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+        
+        .menu-list-item:last-child .item-description {
+            border-bottom: none;
+        }
+        
+        .subsection-title {
+            font-family: var(--font-heading);
+            color: var(--color-gold);
+            font-size: 1.3rem;
+            margin-top: 20px;
+            margin-bottom: 15px;
+            grid-column: 1 / -1; /* Span full width */
+        }
+
+        /*--------------------------------------------------------------
+        # Galería Carrusel
+        --------------------------------------------------------------*/
+        #gallery {
+            background-color: var(--color-gray);
+        }
+
+        .gallery-slider {
+            position: relative;
+            max-width: 900px;
+            margin: auto;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+        
+        .gallery-track {
+            display: flex;
+        }
+
+        .gallery-slide {
+            min-width: 100%;
+            position: relative;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .gallery-slide img {
+            width: 100%;
+            display: block;
+            height: 500px;
+            object-fit: cover;
+        }
+        
+        .gallery-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 10;
+            padding: 10px 15px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .gallery-arrow:hover {
+            background-color: var(--color-gold);
+            color: var(--color-black);
+        }
+
+        .gallery-arrow.prev {
+            left: 10px;
+            border-radius: 50px;
+        }
+        
+        .gallery-arrow.next {
+            right: 10px;
+            border-radius: 50px;
+        }
+        
+        /*--------------------------------------------------------------
+        # Testimonios
+        --------------------------------------------------------------*/
+        .testimonial-slider {
+            position: relative;
+            max-width: 800px;
+            margin: auto;
+            overflow: hidden;
+        }
+
+        .testimonial-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .testimonial-card {
+            min-width: 100%;
+            box-sizing: border-box;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .testimonial-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--color-gold);
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-quote {
+            font-style: italic;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+        }
+        
+        .stars {
+            color: var(--color-gold);
+            margin-bottom: 15px;
+        }
+        
+        .slider-dots {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .dot {
+            height: 12px;
+            width: 12px;
+            margin: 0 5px;
+            background-color: var(--color-gray);
+            border-radius: 50%;
+            display: inline-block;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .dot.active {
+            background-color: var(--color-gold);
+        }
+        
+        /*--------------------------------------------------------------
+        # Gemini AI Sugerencia
+        --------------------------------------------------------------*/
+        #gemini-suggestion {
+            background-color: var(--color-black);
+            text-align: center;
+        }
+
+        .suggestion-subtitle {
+            max-width: 600px;
+            margin: -40px auto 40px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .gemini-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: var(--color-gray);
+            padding: 40px;
+            border-radius: 10px;
+            border: 1px solid rgba(244, 196, 48, 0.5);
+        }
+
+        .gemini-input-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        #gemini-prompt {
+            flex-grow: 1;
+            padding: 12px 20px;
+            background-color: var(--color-black);
+            border: 1px solid var(--color-gray);
+            border-radius: 50px;
+            color: var(--color-white);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        #gemini-prompt:focus {
+            outline: none;
+            border-color: var(--color-gold);
+        }
+
+        #gemini-response-container {
+            background-color: var(--color-black);
+            padding: 25px;
+            border-radius: 5px;
+            min-height: 100px;
+            text-align: left;
+            color: rgba(255,255,255,0.9);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gemini-loader {
+            display: block;
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--color-gray);
+            border-top-color: var(--color-gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        #gemini-response-text {
+            margin: 0;
+            white-space: pre-wrap; /* To respect newlines from the AI */
+            line-height: 1.6;
+        }
+
+        /*--------------------------------------------------------------
+        # Ubicación y Contacto
+        --------------------------------------------------------------*/
+        #contact {
+            background-color: var(--color-gray);
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        
+        .contact-info, .contact-form {
+            background: var(--color-black);
+            padding: 40px;
+            border-radius: 10px;
+        }
+        
+        .contact-info h3, .contact-form h3 {
+            font-family: var(--font-heading);
+            color: var(--color-gold);
+            margin-top: 0;
+            font-size: 1.8rem;
+        }
+        
+        .contact-info p {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .contact-info i {
+            color: var(--color-gold);
+            margin-right: 15px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .map-container {
+            margin-top: 30px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 250px;
+            border: 0;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--color-gray);
+            border: 1px solid var(--color-gray);
+            border-radius: 5px;
+            color: var(--color-white);
+            font-family: var(--font-body);
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-gold);
+        }
+        
+        .form-group .error-message {
+            color: #ff6b6b;
+            font-size: 0.8rem;
+            display: none;
+            margin-top: 5px;
+        }
+
+        /* Toast de notificación */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-gold);
+            color: var(--color-black);
+            padding: 15px 25px;
+            border-radius: 50px;
+            z-index: 4000;
+            font-weight: 600;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        
+        .toast.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(-20px);
+        }
+
+        /*--------------------------------------------------------------
+        # Footer
+        --------------------------------------------------------------*/
+        footer {
+            background-color: var(--color-black);
+            padding: 40px 0;
+            text-align: center;
+            color: rgba(255,255,255,0.7);
+
+        }
+        
+        .social-links a {
+            color: var(--color-white);
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            color: var(--color-gold);
+        }
+        
+        .footer-logo {
+            margin-bottom: 15px;
+        }
+        
+        .footer-logo img {
+            max-height: 60px;
+        }
+        
+        .copyright {
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        /*--------------------------------------------------------------
+        # Back to Top Button
+        --------------------------------------------------------------*/
+        .back-to-top {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 40px;
+            height: 40px;
+            background-color: var(--color-gold);
+            color: var(--color-black);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-smooth);
+            transform: translateY(20px);
+        }
+
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            background-color: var(--color-white);
+        }
+
+        /*--------------------------------------------------------------
+        # Responsive Design
+        --------------------------------------------------------------*/
+        @media (max-width: 992px) {
+            .section-title { font-size: 2.5rem; }
+            #hero h1 { font-size: 3.5rem; }
+            #hero p { font-size: 1.1rem; }
+            .about-content { grid-template-columns: 1fr; }
+            .about-image { grid-row: 1; margin-bottom: 30px; }
+        }
+
+        @media (max-width: 768px) {
+            /* Navegación móvil */
+            nav .main-menu {
+                display: none;
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background-color: rgba(26, 26, 26, 0.98);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+            }
+            
+            nav .main-menu.active {
+                display: flex;
+            }
+            
+            nav li { margin: 20px 0; }
+            nav a { font-size: 1.5rem; }
+            
+            .mobile-nav-toggle { display: block; }
+            
+            header .btn { display: none; }
+            
+            #hero h1 { font-size: 2.8rem; }
+            
+            .contact-grid { grid-template-columns: 1fr; }
+            
+            .gallery-slide img { height: 400px; }
+        }
+
+        @media (max-width: 576px) {
+            section { padding: 80px 0; }
+            #hero h1 { font-size: 2.2rem; }
+            .section-title { font-size: 2rem; }
+            .gallery-slide img { height: 300px; }
+            .gemini-input-group { flex-direction: column; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Loader -->
+    <div class="loader">
+        <img src="https://res.cloudinary.com/dgyjeotoa/image/upload/v1757795687/logo_wkvr73.png" alt="Logo Mütter Cafetería" class="loader-logo">
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <a href="#hero" class="logo"><img src="https://res.cloudinary.com/dgyjeotoa/image/upload/v1757795687/logo_wkvr73.png" alt="Logo Mütter Cafetería"></a>
+            <nav>
+                <ul class="main-menu" id="main-menu">
+                    <li><a href="#hero" class="nav-link active">Inicio</a></li>
+                    <li><a href="#menu" class="nav-link">Menú</a></li>
+                    <li><a href="#gallery" class="nav-link">Galería</a></li>
+                    <li><a href="#gemini-suggestion" class="nav-link">Sugerencia IA</a></li>
+                    <li><a href="#contact" class="nav-link">Ubicación</a></li>
+                </ul>
+            </nav>
+            <a href="https://wa.me/5492944240012" target="_blank" class="btn header-btn">Reservar</a>
+            <i class="fas fa-bars mobile-nav-toggle" id="mobile-nav-toggle"></i>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Hero Section -->
+        <section id="hero">
+            <div class="hero-content">
+                <h1>Mütter Cafetería: Café, Comida y Amor en Cada Rincón.</h1>
+                <p>Un rinconcito gourmet en Villa La Angostura para pausas inolvidables.</p>
+                <a href="https://wa.me/5492944240012" target="_blank" class="btn">Reserva Ahora</a>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about">
+            <div class="container">
+                <h2 class="section-title fade-in">Nuestra Esencia</h2>
+                <div class="about-content">
+                    <div class="about-text fade-in" style="transition-delay: 0.2s;">
+                        <p>En Mütter, ser buenas anfitrionas es lo nuestro. Somos un café familiar nacido de la pasión por la buena comida y los momentos compartidos. Cada plato que servimos es una expresión de amor, utilizando ingredientes locales de la Patagonia para crear sabores auténticos y memorables.</p>
+                        <p>Disfruta de desayunos caseros, brunches patagónicos y postres decadentes en un ambiente cálido con vistas espectaculares al Cerro Bayo. Estamos abiertos para ti de lunes a domingo, de 08:00 a 21:00.</p>
+                        <div class="about-stats">
+                            <div class="stat-item">
+                                <h3 class="stat-counter" data-target="1900">0</h3>
+                                <p>Seguidores</p>
+                            </div>
+                            <div class="stat-item">
+                                <h3 class="stat-counter" data-target="4.5" data-decimal="1">0.0</h3>
+                                <p>en Reseñas</p>
+                            </div>
+                            <div class="stat-item">
+                                <h3 class="stat-counter" data-target="3">0</h3>
+                                <p>Años de Pasión</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-image fade-in" style="transition-delay: 0.4s;">
+                        <img src="https://res.cloudinary.com/dgyjeotoa/image/upload/v1757796357/nosotros_fmbtrb.png" alt="[Exterior de Mütter Cafetería]" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section id="menu">
+            <div class="container">
+                <h2 class="section-title fade-in">Nuestro Menú</h2>
+                <div class="accordion fade-in">
+                    <!-- Categoría 1: Desayunos y Brunchs -->
+                    <div class="accordion-item">
+                        <button class="accordion-header">Desayunos y Brunchs <span class="icon"></span></button>
+                        <div class="accordion-content">
+                            <div class="menu-category-content">
+                                <div class="subsection-title">Desayunos y Meriendas</div>
+                                <div class="menu-list-item">
+                                    <div class="item-header"><h4>Porteño</h4><span class="price">$ 8.000</span></div>
+                                    <p class="item-description">Infusión, 2 medialunas y jugo de naranja exprimido.</p>
+                                </div>
+                                <div class="menu-list-item">
+                                    <div class="item-header"><h4>Clásico</h4><span class="price">$ 9.500</span></div>
+                                    <p class="item-description">Infusión, 3 tostadas, 2 dips a eleccion y jugo de naranja exprimido.</p>
+                                </div>
+                                <div class="menu-list-item">
+                                    <div class="item-header"><h4>Americano</h4><span class="price">$ 11.500</span></div>
+                                    <p class="item-description">Infusión, avocado toast con huevo y tomates, jugo de naranja exprimido.</p>
+                                </div>
+                                <div class="menu-list-item">
+                                    <div class="item-header"><h4>Natural</h4><span class="price">$ 10.700</span></div>
+                                    <p class="item-description">Infusión, yogurt natural con granola y frutas de estación, jugo de naranja exprimido.</p>
+                                </div>
+                                <div class="menu-list-item">
+                                    <div class="item-header"><h4>Tostatto</h4><span class="price">$ 11.500</span></div>
+                                    <p class="item-description">Infusión, 1/2 tostado jamón y queso, jugo de naranja exprimido.</p>
+                                </div>
+                                
+                                <div class="subsection-title">Para Compartir</div>
+                                <div class="menu-list-item">
+                                    <div class="item-header"><h4>Brunchito</h4><span class="price">$ 20.000</span></div>
+                                    <p class="item-description">2 infusiones, 1 mini torta a elección, 1/2 tostado.</p>
+                                </div>
+                                <div class="menu-list-item">
+                                    <div class="item-header"><h4>Massivo</h4><span class="price">$ 30.000</span></div>
+                                    <p class="item-description">2 infusiones, jarra jugo natural, 1 brownie, 1 croissant, 1 chipa XL y 1 alfajor.</p>
+                                </div>
+                                <div class="menu-list-item">
+                                    <div class="item-header"><h4>Saludable</h4><span class="price">$ 32.000</span></div>
+                                    <p class="item-description">2 infusiones, jarra jugo natural, avocado toast con huevo, bowl de frutas, yogurt con granola.</p>
+                                </div>
+                                 <div class="menu-list-item">
+                                    <div class="item-header"><h4>Brunch Integral</h4><span class="price">$ 38.200</span></div>
+                                    <p class="item-description">2 infusiones, jarra jugo natural, pan de campo integral, palta, huevos revueltos, tomates cherries, queso crema, mermelada de frutos rojos, jamón y queso.</p>
+                                </div>
+
+                                <div class="subsection-title">A Toda Hora</div>
+                                <div class="menu-list-item">
+                                    <div class="item-header"><h4>Tostadas (3)</h4><span class="price">$ 6.500</span></div>
+                                    <p class="item-description">2 dips a elección.</p>
+                                </div>
+                                <div class="menu-list-item">
+                                    <div class="item-header"><h4>Tostado Jamón y Queso</h4><span class="price">$ 10.500</span></div>
+                                    <p class="item-description">Porción entera en pan de miga (1/2 porción $6.000).</p>
+                                </div>
+                                <div class="menu-list-item">
+                                    <div class="item-header"><h4>Tostado Arabe</h4><span class="price">$ 9.500</span></div>
+                                </div>
+                                <div class="menu-list-item">
+                                    <div class="item-header"><h4>Tostado Mutter</h4><span class="price">$ 9.500</span></div>
+                                    <p class="item-description">Pan brioche, jamón y queso.</p>
+                                </div>
+                                <div class="menu-list-item">
+                                    <div class="item-header"><h4>Tostadas Francesas (2)</h4><span class="price">$ 9.000</span></div>
+                                    <p class="item-description">Pan brioche, miel, canela.</p>
+                                </div>
+                                <div class="menu-list-item">
+                                    <div class="item-header"><h4>Avocado Toast</h4><span class="price">$ 8.200</span></div>
+                                    <p class="item-description">Tostada, palta.</p>
+                                </div>
+                                <div class="menu-list-item">
+                                    <div class="item-header"><h4>Tostón Mediterraneo</h4><span class="price">$ 9.300</span></div>
+                                    <p class="item-description">Tostada, palta, huevo, tomate cherry.</p>
+                                </div>
+                                <div class="menu-list-item">
+                                    <div class="item-header"><h4>Huevos Revueltos</h4><span class="price">$ 6.000</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Categoría 2: Almuerzos y Cenas -->
+                    <div class="accordion-item">
+                        <button class="accordion-header">Almuerzos y Cenas <span class="icon"></span></button>
+                        <div class="accordion-content">
+                            <div class="menu-category-content">
+                               <div class="subsection-title">Entre Panes</div>
+                                <div class="menu-list-item">
+                                    <div class="item-header"><h4>De la Granja</h4><span class="price">$ 18.000</span></div>
+                                    <p class="item-description">Pollo, palta, cebolla caramelizada, rúcula, parmesano.</p>
+                                </div>
+                                <div class="menu-list-item">
+                                    <div class="item-header"><h4>Bondiola</h4><span class="price">$ 18.000</span></div>
+                                    <p class="item-description">Cebolla encurtida, salsa de remolacha, zanahorias asadas.</p>
+                                </div>
+                                <div class="menu-list-item">
+                                    <div class="item-header"><h4>Ternera Desmechada</h4><span class="price">$ 18.000</span></div>
+                                    <p class="item-description">Provoleta, rúcula, cebolla caramelizada, provenzal.</p>
+                                </div>
+                                <div class="menu-list-item">
+                                    <div class="item-header"><h4>Focaccia</h4><span class="price">$ 14.500</span></div>
+                                    <p class="item-description">Manteca de ojo y albahaca, queso, jamón crudo, tomate asado.</p>
+                                </div>
+                                <div class="menu-list-item">
+                                    <div class="item-header"><h4>De la Tierra</h4><span class="price">$ 16.500</span></div>
+                                    <p class="item-description">Vegetales asados, queso ahumado fundido, aceite de ajo, tomillo.</p>
+                                </div>
+                                
+                                <div class="subsection-title">Pastas</div>
+                                <div class="menu-list-item">
+                                    <div class="item-header"><h4>Fusilli</h4><span class="price">$ 14.500</span></div>
+                                    <p class="item-description">Con crema de hongos.</p>
+                                </div>
+                                <div class="menu-list-item">
+                                    <div class="item-header"><h4>Ñoquis</h4><span class="price">$ 14.000</span></div>
+                                    <p class="item-description">De remolacha con crema queso azul.</p>
+                                </div>
+                                <div class="menu-list-item">
+                                    <div class="item-header"><h4>Sorrentinos</h4><span class="price">$ 17.000</span></div>
+                                    <p class="item-description">Mozzarella y jamón con salsa filetto.</p>
+                                </div>
+                                <div class="menu-list-item">
+                                    <div class="item-header"><h4>Raviolones</h4><span class="price">$ 17.000</span></div>
+                                    <p class="item-description">Espinaca con salsa de queso ahumado.</p>
+                                </div>
+
+                                <div class="subsection-title">Pizzas Individuales</div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Mozzarella</h4><span class="price">$ 11.000</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Pepperoni</h4><span class="price">$ 12.500</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Vegetales</h4><span class="price">$ 12.000</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Hongos</h4><span class="price">$ 13.000</span></div></div>
+                                
+                                <div class="subsection-title">Envueltos</div>
+                                <div class="menu-list-item">
+                                    <div class="item-header"><h4>Wrap</h4><span class="price">$ 13.000</span></div>
+                                    <p class="item-description">Vegetales y queso, ensalada verde.</p>
+                                </div>
+                                <div class="menu-list-item">
+                                    <div class="item-header"><h4>Quesadilla</h4><span class="price">$ 13.000</span></div>
+                                    <p class="item-description">Pollo, mix de hierbas.</p>
+                                </div>
+                                
+                                <div class="subsection-title">Ensaladas</div>
+                                 <div class="menu-list-item">
+                                    <div class="item-header"><h4>Tibia</h4><span class="price">$ 16.000</span></div>
+                                    <p class="item-description">Vegetales asados, brócoli, queso sardo, hojas verdes, frutos secos.</p>
+                                </div>
+                                <div class="menu-list-item">
+                                    <div class="item-header"><h4>Caesar</h4><span class="price">$ 16.000</span></div>
+                                    <p class="item-description">Pollo, lechuga, croutons, aderezo caesar.</p>
+                                </div>
+                                <div class="menu-list-item">
+                                    <div class="item-header"><h4>Gravlax de Trucha</h4><span class="price">$ 19.000</span></div>
+                                    <p class="item-description">Trucha curada, palta, queso, huevo, hojas verdes.</p>
+                                </div>
+                                <div class="menu-list-item">
+                                    <div class="item-header"><h4>A tu gusto</h4><span class="price">$ 16.000</span></div>
+                                    <p class="item-description">4 ingredientes: huevo, palta, zanahoria, hojas verdes, choclo, tomate, cebolla, pollo.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Categoría 3: Pastelería y Dulces -->
+                    <div class="accordion-item">
+                        <button class="accordion-header">Pastelería y Dulces <span class="icon"></span></button>
+                        <div class="accordion-content">
+                             <div class="menu-category-content">
+                                <div class="menu-list-item"><div class="item-header"><h4>Medialuna Manteca</h4><span class="price">$ 1.500</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Medialuna Masa Madre</h4><span class="price">$ 2.500</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Medialuna Jamón y Queso</h4><span class="price">$ 3.800</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Croissant</h4><span class="price">$ 3.800</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Brownie</h4><span class="price">$ 4.500</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Pastafrola</h4><span class="price">$ 4.000</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Cuadrado de Coco</h4><span class="price">$ 4.500</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Chipa</h4><span class="price">$ 2.500</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Chipa XL</h4><span class="price">$ 4.000</span></div><p class="item-description">Queso azul</p></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Alfajor Maicena Chico</h4><span class="price">$ 3.500</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Alfajor Maicena XL</h4><span class="price">$ 4.500</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Alfajor Chocolate</h4><span class="price">$ 4.500</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Alfajor Nuez</h4><span class="price">$ 7.000</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Alfajor Pistacho</h4><span class="price">$ 7.500</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Cookie</h4><span class="price">$ 6.500</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Torta Individual</h4><span class="price">$ 11.000</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Waffles con Dulce de Leche</h4><span class="price">$ 7.300</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Waffles con Helado</h4><span class="price">$ 7.000</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Scon Dulce</h4><span class="price">$ 4.000</span></div><p class="item-description">Queso crema, mermelada.</p></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Scon de Queso</h4><span class="price">$ 4.800</span></div><p class="item-description">Queso crema y ciboulette.</p></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Yogurt con Granola</h4><span class="price">$ 6.500</span></div><p class="item-description">Granola, miel, frutos rojos.</p></div>
+                             </div>
+                        </div>
+                    </div>
+                    <!-- Categoría 4: Cafetería y Bebidas -->
+                    <div class="accordion-item">
+                        <button class="accordion-header">Cafetería y Bebidas <span class="icon"></span></button>
+                        <div class="accordion-content">
+                             <div class="menu-category-content">
+                                <div class="subsection-title">Cafetería</div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Espresso</h4><span class="price">$ 3.200</span></div><p class="item-description">Doble $4.400</p></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Americano</h4><span class="price">$ 3.200</span></div><p class="item-description">Doble $4.400</p></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Latte</h4><span class="price">$ 5.000</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Flat White</h4><span class="price">$ 4.500</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Café con Leche</h4><span class="price">$ 4.300</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Cappuccino</h4><span class="price">$ 5.000</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Macchiato</h4><span class="price">$ 3.300</span></div><p class="item-description">Doble $4.500</p></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Iced Americano</h4><span class="price">$ 5.000</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Iced Latte</h4><span class="price">$ 5.000</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Espresso Tonic</h4><span class="price">$ 5.000</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Affogato</h4><span class="price">$ 6.500</span></div></div>
+                                
+                                <div class="subsection-title">Especiales</div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Chocolate Caliente</h4><span class="price">$ 6.000</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Submarino</h4><span class="price">$ 5.000</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Choco Malva</h4><span class="price">$ 6.000</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Moccacino</h4><span class="price">$ 5.500</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Mocca Mutter</h4><span class="price">$ 6.500</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Café Bailey's</h4><span class="price">$ 6.000</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Café Bombón</h4><span class="price">$ 6.000</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Café Cadbury</h4><span class="price">$ 6.000</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Café Irlandés</h4><span class="price">$ 8.500</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Blend Nutella</h4><span class="price">$ 6.500</span></div></div>
+                                
+                                <div class="subsection-title">Té</div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Té</h4><span class="price">$ 2.700</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Té Twinings</h4><span class="price">$ 3.400</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Té en Hebras</h4><span class="price">$ 5.400</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Té con Leche</h4><span class="price">$ 3.500</span></div></div>
+
+                                <div class="subsection-title">Bebidas Sin Alcohol</div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Agua con/sin gas</h4><span class="price">$ 3.200</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Agua Saborizada</h4><span class="price">$ 3.200</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Gaseosas</h4><span class="price">$ 3.200</span></div><p class="item-description">Coca, Sprite, Fanta (común/zero)</p></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Schweppes</h4><span class="price">$ 3.200</span></div><p class="item-description">Pomelo / Tónica</p></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Licuado Frutos Rojos</h4><span class="price">$ 6.800</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Licuado Banana</h4><span class="price">$ 5.900</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Limonada</h4><span class="price">$ 4.200</span></div><p class="item-description">Menta y jengibre</p></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Exprimido Naranja</h4><span class="price">$ 6.000</span></div></div>
+
+                                <div class="subsection-title">Bebidas Con Alcohol</div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Cerveza Patagonia</h4><span class="price">$ 4.300</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Cerveza Patagonia 24.7</h4><span class="price">$ 8.000</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Cerveza Andes</h4><span class="price">$ 3.500</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Cerveza Quilmes</h4><span class="price">$ 3.500</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Cerveza Corona</h4><span class="price">$ 4.000</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Vino por copa</h4><span class="price">$ 5.000</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Aperol Spirit</h4><span class="price">$ 8.000</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Campari Orange</h4><span class="price">$ 8.000</span></div></div>
+                                <div class="menu-list-item"><div class="item-header"><h4>Cynar Julep</h4><span class="price">$ 8.000</span></div></div>
+                                
+                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery">
+            <div class="container">
+                <h2 class="section-title fade-in">Momentos Mütter</h2>
+                <div class="gallery-slider fade-in">
+                    <div class="gallery-track">
+                        <div class="gallery-slide"><img src="https://res.cloudinary.com/dgyjeotoa/image/upload/v1757796357/galeria_4_lkgxxv.png" alt="[Plato de comida en Mütter]" loading="lazy"></div>
+                        <div class="gallery-slide"><img src="https://res.cloudinary.com/dgyjeotoa/image/upload/v1757796357/galeria_1_rsnjwd.png" alt="[Vista interior de Mütter Cafetería]" loading="lazy"></div>
+                        <div class="gallery-slide"><img src="https://res.cloudinary.com/dgyjeotoa/image/upload/v1757796357/galeria_3_d1ldam.png" alt="[Café y postre en Mütter]" loading="lazy"></div>
+                        <div class="gallery-slide"><img src="https://res.cloudinary.com/dgyjeotoa/image/upload/v1757796482/Captura_de_pantalla_2025-09-13_174751_qrogpn.png" alt="[Otro plato servido en Mütter]" loading="lazy"></div>
+                    </div>
+                    <button class="gallery-arrow prev"><i class="fas fa-chevron-left"></i></button>
+                    <button class="gallery-arrow next"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials">
+            <div class="container">
+                <h2 class="section-title fade-in">Lo Que Dicen Nuestros Clientes</h2>
+                <div class="testimonial-slider fade-in">
+                    <div class="testimonial-track">
+                        <!-- Slide 1 -->
+                        <div class="testimonial-card">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="[Foto de Ana]" loading="lazy">
+                            <div class="stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial-quote">"¡Deliciosos postres y un servicio excelente! El cheesecake de frutos rojos es de otro mundo. Un lugar para volver siempre."</p>
+                            <p class="testimonial-author">- Ana G., Buenos Aires</p>
+                        </div>
+                        <!-- Slide 2 -->
+                        <div class="testimonial-card">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="[Foto de Carlos]" loading="lazy">
+                            <div class="stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <p class="testimonial-quote">"El sándwich de bondiola es increíble. El ambiente es súper acogedor y las vistas a la montaña suman muchísimo. Muy recomendable."</p>
+                            <p class="testimonial-author">- Carlos R., Neuquén</p>
+                        </div>
+                        <!-- Slide 3 -->
+                        <div class="testimonial-card">
+                             <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="[Foto de Martina]" loading="lazy">
+                             <div class="stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial-quote">"El mejor café de Villa La Angostura, sin dudas. La atención es muy cálida y te hacen sentir como en casa. ¡Volveré por la Selva Negra!"</p>
+                            <p class="testimonial-author">- Martina L., Córdoba</p>
+                        </div>
+                    </div>
+                    <div class="slider-dots"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gemini AI Sugerencia Section -->
+        <section id="gemini-suggestion">
+            <div class="container">
+                <h2 class="section-title fade-in">¿No sabes qué pedir?</h2>
+                <p class="suggestion-subtitle fade-in" style="transition-delay: 0.1s;">Dime qué te apetece y nuestro sommelier virtual te dará una recomendación del menú.</p>
+                <div class="gemini-container fade-in" style="transition-delay: 0.2s;">
+                    <div class="gemini-input-group">
+                        <input type="text" id="gemini-prompt" placeholder="Ej: 'Algo dulce y un café fuerte' o 'un almuerzo liviano'">
+                        <button id="gemini-submit" class="btn">Sugerir</button>
+                    </div>
+                    <div id="gemini-response-container">
+                        <div class="gemini-loader" style="display: none;"></div>
+                        <p id="gemini-response-text">¡Hola! Soy tu asistente virtual. Cuéntame qué tienes en mente y te ayudaré a elegir el plato perfecto.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <div class="container">
+                <h2 class="section-title fade-in">Encuéntranos</h2>
+                <div class="contact-grid">
+                    <div class="contact-info fade-in" style="transition-delay: 0.2s;">
+                        <h3>Nuestra Casa</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Cerro Belvedere 38, Villa La Angostura</p>
+                        <p><i class="fas fa-phone"></i> +54 9 294 424-0012</p>
+                        <p><i class="fas fa-clock"></i> Lunes a Domingo: 08:00 - 21:00</p>
+                        <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/5492944240012" target="_blank" style="color:white; text-decoration:none;">Envíanos un mensaje</a></p>
+                        <p><i class="fab fa-instagram"></i> <a href="https://www.instagram.com/mutter.cafe" target="_blank" style="color:white; text-decoration:none;">@mutter.cafe</a></p>
+                        <div class="map-container">
+                             <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2449.202319958784!2d-71.6548768095692!3d-40.76343522204561!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9610bf6f16065555%3A0x33b9560f4569046f!2sCerro%20Belvedere%2038%2C%2C%20Q8407%20Villa%20La%20Angostura%2C%20Neuqu%C3%A9n!5e0!3m2!1ses!2sar!4v1726258957444!5m2!1ses!2sar" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">
+                <img src="https://res.cloudinary.com/dgyjeotoa/image/upload/v1757795687/logo_wkvr73.png" alt="Logo Mütter Cafetería">
+            </div>
+            <div class="social-links">
+                <a href="https://www.instagram.com/mutter.cafe" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            </div>
+            <p class="copyright">&copy; 2025 Mütter Cafetería. Todos los derechos reservados. Diseñado con amor en la Patagonia.</p>
+        </div>
+    </footer>
+    
+    <!-- Back to top button -->
+    <a href="#hero" class="back-to-top"><i class="fas fa-arrow-up"></i></a>
+    
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">¡Reserva enviada! Te contactaremos por WhatsApp.</div>
+
+    <!-- Botones Sociales Flotantes -->
+    <div class="social-sidebar">
+        <a href="https://www.instagram.com/mutter.cafe" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/5492944240012" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+        // --- Loader ---
+        const loader = document.querySelector('.loader');
+        const loaderParticlesContainer = document.querySelector('.loader');
+        // Crear partículas para el loader
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            const size = Math.random() * 8 + 2;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.top = `${Math.random() * 100}%`;
+            particle.style.left = `${Math.random() * 100}%`;
+            particle.style.animationDelay = `${Math.random() * 5}s`;
+            loaderParticlesContainer.appendChild(particle);
+        }
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                loader.classList.add('hidden');
+            }, 500);
+        });
+
+        // --- Header Scroll ---
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // --- Navegación Móvil ---
+        const mobileNavToggle = document.getElementById('mobile-nav-toggle');
+        const mainMenu = document.getElementById('main-menu');
+        mobileNavToggle.addEventListener('click', () => {
+            mainMenu.classList.toggle('active');
+            mobileNavToggle.classList.toggle('fa-bars');
+            mobileNavToggle.classList.toggle('fa-times');
+        });
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (mainMenu.classList.contains('active')) {
+                    mainMenu.classList.remove('active');
+                    mobileNavToggle.classList.remove('fa-times');
+                    mobileNavToggle.classList.add('fa-bars');
+                }
+            });
+        });
+
+        // --- Animaciones al hacer Scroll (Intersection Observer) ---
+        const faders = document.querySelectorAll('.fade-in');
+        const appearOptions = {
+            threshold: 0.2,
+            rootMargin: "0px 0px -50px 0px"
+        };
+        const appearOnScroll = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                } else {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, appearOptions);
+
+        faders.forEach(fader => {
+            appearOnScroll.observe(fader);
+        });
+        
+        // --- Contador de Estadísticas ---
+        const counters = document.querySelectorAll('.stat-counter');
+        
+        const animateCounter = (counter) => {
+            const target = +counter.getAttribute('data-target');
+            const isDecimal = counter.hasAttribute('data-decimal');
+            let start = 0;
+            const duration = 2000; // 2 segundos para la animación
+            const startTime = performance.now();
+
+            const step = (currentTime) => {
+                const elapsedTime = currentTime - startTime;
+                const progress = Math.min(elapsedTime / duration, 1);
+                
+                let currentValue = progress * (target - start) + start;
+
+                if (isDecimal) {
+                    if (progress === 1) {
+                        counter.innerText = target.toFixed(1);
+                    } else {
+                        counter.innerText = currentValue.toFixed(1);
+                    }
+                } else {
+                     if (progress === 1) {
+                        counter.innerText = target;
+                    } else {
+                        counter.innerText = Math.ceil(currentValue);
+                    }
+                }
+
+                if (progress < 1) {
+                    requestAnimationFrame(step);
+                }
+            };
+            requestAnimationFrame(step);
+        };
+        
+        const counterObserver = new IntersectionObserver((entries, observer) => {
+             entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    animateCounter(entry.target);
+                    observer.unobserve(entry.target);
+                }
+             })
+        }, {threshold: 0.8});
+
+        counters.forEach(counter => {
+            counterObserver.observe(counter);
+        });
+        
+        // --- Scroll Spy ---
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // --- Lógica del Acordeón del Menú ---
+        const accordionHeaders = document.querySelectorAll('.accordion-header');
+        accordionHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const content = header.nextElementSibling;
+                const currentlyActive = header.classList.contains('active');
+
+                // Cerrar todos los acordeones
+                accordionHeaders.forEach(h => {
+                    h.classList.remove('active');
+                    h.nextElementSibling.style.maxHeight = null;
+                });
+
+                // Si no estaba activo, abrirlo
+                if (!currentlyActive) {
+                    header.classList.add('active');
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                }
+            });
+        });
+
+        // --- Carrusel de Galería ---
+        const gallerySlider = document.querySelector('.gallery-slider');
+        if (gallerySlider) {
+            const track = gallerySlider.querySelector('.gallery-track');
+            const slides = Array.from(track.children);
+            const nextButton = gallerySlider.querySelector('.next');
+            const prevButton = gallerySlider.querySelector('.prev');
+            let slideWidth = slides[0].getBoundingClientRect().width;
+            let currentIndex = 0;
+
+            const setSlidePosition = (index) => {
+                track.style.transform = 'translateX(' + (-slideWidth * index) + 'px)';
+            };
+
+            const moveToSlide = (newIndex) => {
+                if (newIndex < 0) newIndex = slides.length - 1;
+                if (newIndex >= slides.length) newIndex = 0;
+                
+                track.style.transition = 'transform 0.5s ease-in-out';
+                setSlidePosition(newIndex);
+                currentIndex = newIndex;
+            };
+            
+            nextButton.addEventListener('click', () => {
+                moveToSlide(currentIndex + 1);
+            });
+            
+            prevButton.addEventListener('click', () => {
+                moveToSlide(currentIndex - 1);
+            });
+
+            window.addEventListener('resize', () => {
+                slideWidth = slides[0].getBoundingClientRect().width;
+                track.style.transition = 'none';
+                setSlidePosition(currentIndex);
+            });
+            
+            setSlidePosition(0);
+        }
+        
+        // --- Carrusel de Testimonios ---
+        const testimonialTrack = document.querySelector('.testimonial-track');
+        if(testimonialTrack) {
+            const slides = Array.from(testimonialTrack.children);
+            const dotsNav = document.querySelector('.slider-dots');
+            let slideInterval;
+
+            const firstClone = slides[0].cloneNode(true);
+            const lastClone = slides[slides.length - 1].cloneNode(true);
+            testimonialTrack.appendChild(firstClone);
+            testimonialTrack.insertBefore(lastClone, slides[0]);
+            
+            const updatedSlides = Array.from(testimonialTrack.children);
+            let slideWidth = slides[0].getBoundingClientRect().width;
+            let currentSlide = 1;
+
+            const setSlidePosition = () => {
+                testimonialTrack.style.transform = 'translateX(' + (-slideWidth * currentSlide) + 'px)';
+                testimonialTrack.style.transition = 'none';
+            }
+
+            const moveToSlide = (slideIndex) => {
+                if (slideIndex < 0 || slideIndex >= updatedSlides.length) return;
+                testimonialTrack.style.transition = 'transform 0.5s ease-in-out';
+                currentSlide = slideIndex;
+                testimonialTrack.style.transform = 'translateX(' + (-slideWidth * currentSlide) + 'px)';
+                updateDots();
+            }
+
+            testimonialTrack.addEventListener('transitionend', () => {
+                if (updatedSlides[currentSlide] === firstClone) {
+                    currentSlide = 1;
+                    setSlidePosition();
+                }
+                if (updatedSlides[currentSlide] === lastClone) {
+                    currentSlide = updatedSlides.length - 2;
+                    setSlidePosition();
+                }
+            });
+            
+            slides.forEach((_, index) => {
+                const button = document.createElement('button');
+                button.classList.add('dot');
+                button.addEventListener('click', () => {
+                    moveToSlide(index + 1);
+                    resetInterval();
+                });
+                dotsNav.appendChild(button);
+            });
+            
+            const dots = Array.from(dotsNav.children);
+            const updateDots = () => {
+                dots.forEach(dot => dot.classList.remove('active'));
+                let dotIndex = currentSlide - 1;
+                if(dotIndex >= slides.length) dotIndex = 0;
+                if(dotIndex < 0) dotIndex = slides.length - 1;
+                dots[dotIndex].classList.add('active');
+            }
+
+            const startSlider = () => {
+                slideInterval = setInterval(() => {
+                    moveToSlide(currentSlide + 1);
+                }, 5000);
+            };
+            
+            const resetInterval = () => {
+                clearInterval(slideInterval);
+                startSlider();
+            }
+
+            document.querySelector('.testimonial-slider').addEventListener('mouseenter', () => clearInterval(slideInterval));
+            document.querySelector('.testimonial-slider').addEventListener('mouseleave', () => startSlider());
+
+            window.addEventListener('resize', () => {
+                slideWidth = slides[0].getBoundingClientRect().width;
+                setSlidePosition();
+            });
+
+            setSlidePosition();
+            updateDots();
+            startSlider();
+        }
+        
+        // --- Botón de Volver Arriba ---
+        const backToTop = document.querySelector('.back-to-top');
+        window.addEventListener('scroll', () => {
+            if(window.scrollY > 300) {
+                backToTop.classList.add('active');
+            } else {
+                backToTop.classList.remove('active');
+            }
+        });
+
+        // --- Gemini AI Sugerencia ---
+        const geminiSubmitBtn = document.getElementById('gemini-submit');
+        const geminiPromptInput = document.getElementById('gemini-prompt');
+        const geminiResponseContainer = document.getElementById('gemini-response-container');
+        const geminiResponseText = document.getElementById('gemini-response-text');
+        const geminiLoader = document.querySelector('.gemini-loader');
+
+        const getMenuAsText = () => {
+            let menuText = "Este es el menú completo de Mütter Cafetería:\n\n";
+            const accordionItems = document.querySelectorAll('.accordion-item');
+            accordionItems.forEach(item => {
+                const headerText = item.querySelector('.accordion-header').innerText;
+                const category = headerText.replace(/\s+/g, ' ').trim();
+                menuText += `--- ${category} ---\n`;
+                
+                const subSections = item.querySelectorAll('.subsection-title');
+                if (subSections.length > 0) {
+                     item.querySelectorAll('.menu-category-content > div').forEach(child => {
+                        if (child.classList.contains('subsection-title')) {
+                            menuText += `\n**${child.innerText.trim()}**\n`;
+                        } else if (child.classList.contains('menu-list-item')) {
+                            const name = child.querySelector('h4')?.textContent || '';
+                            const price = child.querySelector('.price')?.textContent || '';
+                            const description = child.querySelector('.item-description')?.textContent || '';
+                             if (name) {
+                                menuText += `- ${name.trim()} ${price.trim()}: ${description.trim()}\n`;
+                            }
+                        }
+                    });
+                } else {
+                    const menuItems = item.querySelectorAll('.menu-list-item');
+                    menuItems.forEach(menuItem => {
+                        const name = menuItem.querySelector('h4')?.textContent || '';
+                        const price = menuItem.querySelector('.price')?.textContent || '';
+                        const description = menuItem.querySelector('.item-description')?.textContent || '';
+                        if (name) {
+                            menuText += `- ${name.trim()} ${price.trim()}: ${description.trim()}\n`;
+                        }
+                    });
+                }
+                menuText += '\n';
+            });
+            return menuText;
+        };
+
+        const callGemini = async () => {
+            const userPrompt = geminiPromptInput.value.trim();
+            if (!userPrompt) {
+                geminiResponseText.textContent = 'Por favor, dime qué te gustaría probar.';
+                return;
+            }
+
+            geminiLoader.style.display = 'block';
+            geminiResponseText.textContent = '';
+            geminiSubmitBtn.disabled = true;
+
+            const apiKey = 'AIzaSyDFMniDe8VPQbZyRIMjndmHpjBRcBY7CoE';
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${apiKey}`;
+
+            const menuContext = getMenuAsText();
+            const systemPrompt = `Eres un sommelier amigable y apasionado de Mütter Cafetería en la Patagonia. Tu única función es dar recomendaciones creativas y tentadoras basadas ESTRICTAMENTE en el menú proporcionado. No inventes platos ni precios. Habla en un tono cercano y cálido, como si estuvieras atendiendo a un cliente en persona. Sé breve y directo. Finaliza siempre con una frase amigable como '¡Que lo disfrutes!' o '¡Una excelente elección!'.`;
+            
+            const fullPrompt = `Este es el menú para que te bases:\n${menuContext}\n\nEl cliente te dice: "${userPrompt}"\n\nTu recomendación es:`
+
+            const payload = {
+                contents: [{ parts: [{ text: fullPrompt }] }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+                 generationConfig: {
+                    temperature: 0.7,
+                    topK: 1,
+                    topP: 1,
+                    maxOutputTokens: 200,
+                },
+            };
+            
+            const maxRetries = 3;
+            let attempt = 0;
+            let delay = 1000; // 1 segundo de espera inicial
+
+            while (attempt < maxRetries) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    // Si el modelo está sobrecargado (503), lanza un error para reintentar
+                    if (response.status === 503) {
+                        throw new Error('Model overloaded');
+                    }
+
+                    if (!response.ok) {
+                        const errorData = await response.json().catch(() => ({}));
+                        console.error('API Error Response:', errorData);
+                        throw new Error(`Error en la API: ${response.statusText}`);
+                    }
+
+                    const result = await response.json();
+                    const candidate = result.candidates?.[0];
+                    let text = "Lo siento, no pude encontrar una sugerencia en este momento. Inténtalo de nuevo.";
+                    
+                    if (candidate && candidate.content?.parts?.[0]?.text) {
+                         text = candidate.content.parts[0].text;
+                    } else if (result.promptFeedback && result.promptFeedback.blockReason) {
+                        console.warn('Prompt blocked:', result.promptFeedback.blockReason);
+                        text = "Tu solicitud no pudo ser procesada. Por favor, intenta con otras palabras.";
+                    } else if (candidate && candidate.finishReason !== 'STOP') {
+                        console.warn('Generation stopped for reason:', candidate.finishReason);
+                        text = `No se pudo completar la sugerencia (${candidate.finishReason}). Intenta ser más específico.`;
+                    }
+
+                    geminiResponseText.textContent = text;
+                    break; // Salir del bucle si la respuesta es exitosa
+
+                } catch (error) {
+                    console.error(`Intento ${attempt + 1} fallido:`, error.message);
+                    attempt++;
+                    if (attempt < maxRetries) {
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        delay *= 2; // Duplicar la espera para el siguiente reintento (backoff exponencial)
+                    } else {
+                        geminiResponseText.textContent = 'Nuestro sommelier virtual está muy solicitado en este momento. Por favor, intenta de nuevo en unos instantes.';
+                    }
+                }
+            }
+
+            geminiLoader.style.display = 'none';
+            geminiSubmitBtn.disabled = false;
+        };
+
+        geminiSubmitBtn.addEventListener('click', callGemini);
+        geminiPromptInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                callGemini();
+            }
+        });
+
+    });
+    </script>
+</body>
+</html>
+
